@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <h1>¡A Ordenar Números!</h1> 
+  <h3>Por favor haz click en el botón de abajo</h3>
+  <button onclick="ordenarNumeros()">Ingresa los números</button>
+  <div id="resultado"></div>
+
+  <script>
+    function ordenarNumeros() {
+      let num1 = parseInt(prompt("Escrube el primer número:"));
+      let num2 = parseInt(prompt("Escribe el segundo número:"));
+      let num3 = parseInt(prompt("Escribe el tercer número:"));
+
+      if (isNaN(num1) || isNaN(num2) || isNaN(num3)) {
+        alert("Por favor, solo escribe números.");
+        return;
+      }    
+
+      let resultadoDiv = document.getElementById("resultado");
+      resultadoDiv.innerHTML = ""; 
+
+
+    let numeros = [num1, num2, num3];
+
+      if (num1 === num2 && num2 === num3) {
+        resultadoDiv.innerHTML = `<p>Comeinza de nuevo, todos los número son iguales: ${num1}, ${num2}, ${num3}</p>`;
+        console.log("Comeienza de nuevo, todos los números son iguales:", num1, num2, num3);
+        return;
+      }
+
+      let mayorAMenor = [...numeros].sort((a, b) => b - a);
+      let menorAMayor = [...numeros].sort((a, b) => a - b);
+
+      resultadoDiv.innerHTML += `<p>De mayor a menor: ${mayorAMenor.join(", ")}</p>`;
+      resultadoDiv.innerHTML += `<p>De menor a mayor: ${menorAMayor.join(", ")}</p>`;
+
+      console.log("De mayor a menor:", mayorAMenor);
+      console.log("De menor a mayor:", menorAMayor);
+    }
+  </script>
+</body>
+</html>
